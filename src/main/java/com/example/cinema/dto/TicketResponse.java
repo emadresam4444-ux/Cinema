@@ -1,10 +1,11 @@
 package com.example.cinema.dto;
 
 import java.time.LocalDateTime;
+import java.util.UUID;
 
 public record TicketResponse(
-        Long id,
-        Long showtimeId,
+        UUID id,
+        UUID showtimeId,
         String seat,
         String customerName,
         LocalDateTime bookedAt

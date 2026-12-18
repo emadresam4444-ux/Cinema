@@ -1,5 +1,7 @@
 package com.example.cinema.controller;
 
+import java.util.UUID;
+
 import com.example.cinema.dto.SeatChangeRequest;
 import com.example.cinema.dto.TicketRequest;
 import com.example.cinema.dto.TicketResponse;
@@ -32,18 +34,18 @@ public class TicketController {
     }
 
     @GetMapping("/{id}")
-    public TicketResponse findById(@PathVariable Long id) {
+    public TicketResponse findById(@PathVariable UUID id) {
         return ticketService.findById(id);
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> cancel(@PathVariable Long id) {
+    public ResponseEntity<Void> cancel(@PathVariable UUID id) {
         ticketService.cancel(id);
         return ResponseEntity.noContent().build();
     }
 
     @PutMapping("/{id}/seat")
-    public TicketResponse changeSeat(@PathVariable Long id, @Valid @RequestBody SeatChangeRequest request) {
+    public TicketResponse changeSeat(@PathVariable UUID id, @Valid @RequestBody SeatChangeRequest request) {
         return ticketService.changeSeat(id, request);
     }
 }

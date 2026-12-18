@@ -2,6 +2,7 @@ package com.example.cinema.service;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.UUID;
 
 import com.example.cinema.dto.ShowtimeRequest;
 import com.example.cinema.dto.ShowtimeResponse;
@@ -43,7 +44,7 @@ public class ShowtimeService {
     }
 
     @Transactional(readOnly = true)
-    public ShowtimeResponse findById(Long id) {
+    public ShowtimeResponse findById(UUID id) {
         return toResponse(getShowtime(id));
     }
 
@@ -59,7 +60,7 @@ public class ShowtimeService {
     }
 
     @Transactional
-    public ShowtimeResponse update(Long id, ShowtimeRequest request) {
+    public ShowtimeResponse update(UUID id, ShowtimeRequest request) {
         Showtime showtime = getShowtime(id);
         Movie movie = getMovie(request.movieId());
         Hall hall = getHall(request.hallId());
@@ -71,7 +72,7 @@ public class ShowtimeService {
     }
 
     @Transactional
-    public void delete(Long id) {
+    public void delete(UUID id) {
         Showtime showtime = getShowtime(id);
         if (ticketRepository.existsByShowtimeId(id)) {
             throw new ConflictException("Cannot delete showtime " + id + " because it has tickets");
@@ -80,33 +81,33 @@ public class ShowtimeService {
     }
 
     @Transactional(readOnly = true)
-    public List<ShowtimeResponse> findByMovieId(Long movieId) {
+    public List<ShowtimeResponse> findByMovieId(UUID movieId) {
         getMovie(movieId);
         return showtimeRepository.findByMovieId(movieId).stream().map(this::toResponse).toList();
     }
 
-    private Showtime getShowtime(Long id) {
+    private Showtime getShowtime(UUID id) {
         return showtimeRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Showtime " + id + " was not found"));
     }
 
-    private Movie getMovie(Long id) {
+    private Movie getMovie(UUID id) {
         return movieRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Movie " + id + " was not found"));
     }
 
-    private Hall getHall(Long id) {
+    private Hall getHall(UUID id) {
         return hallRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Hall " + id + " was not found"));
     }
 
-    private void checkHallTime(Long hallId, LocalDateTime startsAt) {
+    private void checkHallTime(UUID hallId, LocalDateTime startsAt) {
         if (showtimeRepository.existsByHallIdAndStartsAt(hallId, startsAt)) {
             throw new ConflictException("Hall " + hallId + " already has a showtime at " + startsAt);
         }
     }
 
-    private void checkHallTimeForUpdate(Long hallId, LocalDateTime startsAt, Long showtimeId) {
+    private void checkHallTimeForUpdate(UUID hallId, LocalDateTime startsAt, UUID showtimeId) {
         if (showtimeRepository.existsByHallIdAndStartsAtAndIdNot(hallId, startsAt, showtimeId)) {
             throw new ConflictException("Hall " + hallId + " already has a showtime at " + startsAt);
         }

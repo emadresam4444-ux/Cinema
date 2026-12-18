@@ -1,6 +1,7 @@
 package com.example.cinema.service;
 
 import java.util.List;
+import java.util.UUID;
 
 import com.example.cinema.dto.MovieRequest;
 import com.example.cinema.dto.MovieResponse;
@@ -29,7 +30,7 @@ public class MovieService {
     }
 
     @Transactional(readOnly = true)
-    public MovieResponse findById(Long id) {
+    public MovieResponse findById(UUID id) {
         return toResponse(getMovie(id));
     }
 
@@ -41,14 +42,14 @@ public class MovieService {
     }
 
     @Transactional
-    public MovieResponse update(Long id, MovieRequest request) {
+    public MovieResponse update(UUID id, MovieRequest request) {
         Movie movie = getMovie(id);
         updateFields(movie, request);
         return toResponse(movie);
     }
 
     @Transactional
-    public void delete(Long id) {
+    public void delete(UUID id) {
         Movie movie = getMovie(id);
         if (showtimeRepository.existsByMovieId(id)) {
             throw new ConflictException("Cannot delete movie " + id + " because it has showtimes");
@@ -56,7 +57,7 @@ public class MovieService {
         movieRepository.delete(movie);
     }
 
-    private Movie getMovie(Long id) {
+    private Movie getMovie(UUID id) {
         return movieRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Movie " + id + " was not found"));
     }

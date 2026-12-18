@@ -1,6 +1,7 @@
 package com.example.cinema.service;
 
 import java.util.List;
+import java.util.UUID;
 
 import com.example.cinema.dto.HallRequest;
 import com.example.cinema.dto.HallResponse;
@@ -29,7 +30,7 @@ public class HallService {
     }
 
     @Transactional(readOnly = true)
-    public HallResponse findById(Long id) {
+    public HallResponse findById(UUID id) {
         return toResponse(getHall(id));
     }
 
@@ -41,14 +42,14 @@ public class HallService {
     }
 
     @Transactional
-    public HallResponse update(Long id, HallRequest request) {
+    public HallResponse update(UUID id, HallRequest request) {
         Hall hall = getHall(id);
         updateFields(hall, request);
         return toResponse(hall);
     }
 
     @Transactional
-    public void delete(Long id) {
+    public void delete(UUID id) {
         Hall hall = getHall(id);
         if (showtimeRepository.existsByHallId(id)) {
             throw new ConflictException("Cannot delete hall " + id + " because it has showtimes");
@@ -56,7 +57,7 @@ public class HallService {
         hallRepository.delete(hall);
     }
 
-    private Hall getHall(Long id) {
+    private Hall getHall(UUID id) {
         return hallRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Hall " + id + " was not found"));
     }
