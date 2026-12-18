@@ -1,4 +1,6 @@
 package com.example.cinema.dto;
 
-public record HallResponse(Long id, String name, Integer seats) {
+import java.util.UUID;
+
+public record HallResponse(UUID id, String name, Integer seats) {
 }

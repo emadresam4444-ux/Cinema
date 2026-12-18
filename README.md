@@ -1,20 +1,36 @@
 # Cinema backend
 
-A beginner-friendly Spring Boot REST API for movies, halls, showtimes, and tickets. The application uses PostgreSQL and validates its JPA mappings against the existing database schema; it does not create or seed tables.
+A beginner-friendly Spring Boot REST API for movies, halls, showtimes, and tickets. The application uses PostgreSQL and validates its JPA mappings against the database schema.
 
 ## How to run and test
 
-1. Run the supplied `schema.sql` and seed inserts in pgAdmin first; this application does not run them automatically.
+1. Create a PostgreSQL database named `cinema`. Open the supplied `schema.sql` in pgAdmin, select that database, and run the script once. It creates the four tables and adds sample movies, halls, showtimes, and two tickets for seats C7 and C8 at the first showtime.
 2. Set `DB_URL`, `DB_USERNAME`, and `DB_PASSWORD` environment variables, or edit the defaults in `src/main/resources/application.properties`.
 3. Start the application with `mvn spring-boot:run`. The database schema must already exist and match the entity mappings.
-4. Open `requests.http` in an IDE that supports HTTP Client requests and run the examples. The seed data provides IDs 1 and 2. A few conflict examples need extra setup described next to those requests.
+4. Use the UUIDs returned by the API when referring to movies, halls, showtimes, or tickets. The sample UUIDs are listed in `schema.sql`.
 
 The app listens on `http://localhost:8080`. `spring.jpa.hibernate.ddl-auto=validate` makes Hibernate fail at startup when the existing tables do not match the mappings. `spring.jpa.open-in-view=false` keeps lazy database access inside service transactions.
 
+IDs are UUIDs rather than sequential numbers. UUIDs are identifiers, not authorization: they do not replace authentication or access-control checks.
+
 ### Special conflict examples
 
-- **Showtime capacity:** Create a hall with 10 seats, then a future showtime in it. Book ten different seats (for example A1 through A10); the eleventh unique booking returns 409. Replace the ID placeholders in `requests.http` with the IDs returned by the create requests.
-- **Cancellation/seat change after start:** The seeded showtimes are in the future, so make showtime 2 past temporarily in pgAdmin using the SQL in `requests.http`, book a ticket for it, and try to cancel or move that ticket. Restore the seeded timestamp afterward.
+- **Showtime capacity:** Create a hall with 10 seats, then a future showtime in it. Book ten different seats (for example A1 through A10); the eleventh unique booking returns 409. Use the UUIDs returned by the create requests.
+- **Cancellation/seat change after start:** The seeded showtimes are initially in the future. To test this, temporarily move the second seeded showtime into the past in pgAdmin:
+
+  ```sql
+  UPDATE showtimes
+  SET starts_at = CURRENT_TIMESTAMP - INTERVAL '1 hour'
+  WHERE id = 'da78a3f4-d720-41b8-ae41-aeeaf7b427aa';
+  ```
+
+  Book a ticket for that showtime and try to cancel or move the ticket. Restore its future start time afterward:
+
+  ```sql
+  UPDATE showtimes
+  SET starts_at = CURRENT_TIMESTAMP + INTERVAL '31 days'
+  WHERE id = 'da78a3f4-d720-41b8-ae41-aeeaf7b427aa';
+  ```
 - **Changing to a smaller hall:** Create a showtime, book more tickets than the target hall can hold, and update that showtime to the smaller hall; the update returns 409.
 
 ## Git plan

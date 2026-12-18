@@ -1,6 +1,7 @@
 package com.example.cinema.controller;
 
 import java.util.List;
+import java.util.UUID;
 
 import com.example.cinema.dto.HallRequest;
 import com.example.cinema.dto.HallResponse;
@@ -33,7 +34,7 @@ public class HallController {
     }
 
     @GetMapping("/{id}")
-    public HallResponse findById(@PathVariable Long id) {
+    public HallResponse findById(@PathVariable UUID id) {
         return hallService.findById(id);
     }
 
@@ -43,12 +44,12 @@ public class HallController {
     }
 
     @PutMapping("/{id}")
-    public HallResponse update(@PathVariable Long id, @Valid @RequestBody HallRequest request) {
+    public HallResponse update(@PathVariable UUID id, @Valid @RequestBody HallRequest request) {
         return hallService.update(id, request);
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> delete(@PathVariable Long id) {
+    public ResponseEntity<Void> delete(@PathVariable UUID id) {
         hallService.delete(id);
         return ResponseEntity.noContent().build();
     }

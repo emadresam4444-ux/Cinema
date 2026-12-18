@@ -1,6 +1,7 @@
 package com.example.cinema.controller;
 
 import java.util.List;
+import java.util.UUID;
 
 import com.example.cinema.dto.MovieRequest;
 import com.example.cinema.dto.MovieResponse;
@@ -37,7 +38,7 @@ public class MovieController {
     }
 
     @GetMapping("/{id}")
-    public MovieResponse findById(@PathVariable Long id) {
+    public MovieResponse findById(@PathVariable UUID id) {
         return movieService.findById(id);
     }
 
@@ -47,18 +48,18 @@ public class MovieController {
     }
 
     @PutMapping("/{id}")
-    public MovieResponse update(@PathVariable Long id, @Valid @RequestBody MovieRequest request) {
+    public MovieResponse update(@PathVariable UUID id, @Valid @RequestBody MovieRequest request) {
         return movieService.update(id, request);
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> delete(@PathVariable Long id) {
+    public ResponseEntity<Void> delete(@PathVariable UUID id) {
         movieService.delete(id);
         return ResponseEntity.noContent().build();
     }
 
     @GetMapping("/{id}/showtimes")
-    public List<ShowtimeResponse> findShowtimes(@PathVariable Long id) {
+    public List<ShowtimeResponse> findShowtimes(@PathVariable UUID id) {
         return showtimeService.findByMovieId(id);
     }
 }

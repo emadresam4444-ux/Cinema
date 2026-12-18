@@ -3,6 +3,7 @@ package com.example.cinema.service;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Locale;
+import java.util.UUID;
 
 import com.example.cinema.dto.SeatChangeRequest;
 import com.example.cinema.dto.TicketRequest;
@@ -43,19 +44,19 @@ public class TicketService {
     }
 
     @Transactional(readOnly = true)
-    public TicketResponse findById(Long id) {
+    public TicketResponse findById(UUID id) {
         return toResponse(getTicket(id));
     }
 
     @Transactional
-    public void cancel(Long id) {
+    public void cancel(UUID id) {
         Ticket ticket = getTicket(id);
         checkShowtimeHasNotStarted(ticket.getShowtime());
         ticketRepository.delete(ticket);
     }
 
     @Transactional
-    public TicketResponse changeSeat(Long id, SeatChangeRequest request) {
+    public TicketResponse changeSeat(UUID id, SeatChangeRequest request) {
         Ticket ticket = getTicket(id);
         Showtime showtime = ticket.getShowtime();
         checkShowtimeHasNotStarted(showtime);
@@ -70,22 +71,22 @@ public class TicketService {
     }
 
     @Transactional(readOnly = true)
-    public List<TicketResponse> findByShowtimeId(Long showtimeId) {
+    public List<TicketResponse> findByShowtimeId(UUID showtimeId) {
         getShowtime(showtimeId);
         return ticketRepository.findByShowtimeId(showtimeId).stream().map(this::toResponse).toList();
     }
 
-    private Ticket getTicket(Long id) {
+    private Ticket getTicket(UUID id) {
         return ticketRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Ticket " + id + " was not found"));
     }
 
-    private Showtime getShowtime(Long id) {
+    private Showtime getShowtime(UUID id) {
         return showtimeRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Showtime " + id + " was not found"));
     }
 
-    private void checkSeatAvailable(Long showtimeId, String seat) {
+    private void checkSeatAvailable(UUID showtimeId, String seat) {
         if (ticketRepository.existsByShowtimeIdAndSeat(showtimeId, seat)) {
             throw new ConflictException("Seat " + seat + " is already booked for this showtime");
         }
