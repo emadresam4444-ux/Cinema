@@ -21,7 +21,7 @@ public class Ticket {
     private Long id;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "showtime_id", nullable = false)
+    @JoinColumn(name = "    ", nullable = false)
     private Showtime showtime;
 
     @Column(name = "seat", length = 5)

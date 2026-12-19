@@ -34,7 +34,7 @@ public class Movie {
 
     public String getTitle() {
         return title;
-    }
+    } //moive m; m.getTitle avengers
 
     public void setTitle(String title) {
         this.title = title;

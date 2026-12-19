@@ -16,6 +16,5 @@ public interface ShowtimeRepository extends JpaRepository<Showtime, Long> {
     boolean existsByHallIdAndStartsAt(Long hallId, LocalDateTime startsAt);
 
     boolean existsByHallIdAndStartsAtAndIdNot(Long hallId, LocalDateTime startsAt, Long id);
-
     List<Showtime> findByMovieId(Long movieId);
 }

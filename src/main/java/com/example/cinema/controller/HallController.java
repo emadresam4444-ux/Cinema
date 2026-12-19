@@ -6,7 +6,7 @@ import com.example.cinema.dto.HallRequest;
 import com.example.cinema.dto.HallResponse;
 import com.example.cinema.service.HallService;
 import jakarta.validation.Valid;
-import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatus; 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -18,7 +18,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/api/halls")
+@RequestMapping("/api/halls") //
 public class HallController {
 
     private final HallService hallService;
