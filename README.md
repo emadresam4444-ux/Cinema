@@ -4,7 +4,7 @@ A beginner-friendly Spring Boot REST API for movies, halls, showtimes, and ticke
 
 ## How to run and test
 
-1. Run the supplied `schema.sql` and seed inserts in pgAdmin first; this application does not run them automatically.
+1. Create a PostgreSQL database named `cinema`, then run `schema.sql` against it. From PowerShell, use `psql -U postgres -d cinema -f .\schema.sql`. The script creates the tables and sample rows; the application does not create or seed them automatically.
 2. Set `DB_URL`, `DB_USERNAME`, and `DB_PASSWORD` environment variables, or edit the defaults in `src/main/resources/application.properties`.
 3. Start the application with `mvn spring-boot:run`. The database schema must already exist and match the entity mappings.
 4. Open `requests.http` in an IDE that supports HTTP Client requests and run the examples. The seed data provides IDs 1 and 2. A few conflict examples need extra setup described next to those requests.
